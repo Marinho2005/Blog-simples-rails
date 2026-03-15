@@ -1,0 +1,23 @@
+<div class="card bg-light mb-3">
+  <div class="card-body">
+    <h4><%= link_to post.title, post, class: "text-decoration-none" %></h4>
+
+    <div class="text-muted mb-2">
+      <em>Por <%= post.autor %> em <%= post.created_at.strftime("%d/%m/%Y") %></em>
+    </div>
+
+    <p><%= post.body.truncate(200) %></p>
+    <p class="text-muted">Comentários: <%= post.comments.count %></p>
+
+    <!-- Botões alinhados -->
+    <div class="d-flex gap-2">
+      <%= link_to "Ler artigo", post_path(post), class: "btn btn-primary" %>
+      <%= link_to "Editar", edit_post_path(post), class: "btn btn-secondary" %>
+      <%= button_to "Excluir", post_path(post),
+            method: :delete,
+            class: "btn btn-danger",
+            data: { confirm: "Tem certeza?" },
+            form: { style: "display:inline" } %>
+    </div>
+  </div>
+</div>
